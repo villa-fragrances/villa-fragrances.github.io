@@ -1,0 +1,10 @@
+VILLA FRAGRANCES — Loja online
+
+Abra o ficheiro index.html para testar a loja.
+Para publicar, envie todos os ficheiros e a pasta assets para o serviço de alojamento.
+
+A loja permite adicionar produtos e kits ao carrinho e enviar a encomenda pelo WhatsApp.
+O cliente paga somente depois de receber a sua fragrância.
+Área de entrega indicada: Massinga & Homoíne.
+
+Nota: as fotografias dos produtos e kits foram mantidas sem alterações. Os pagamentos não são processados automaticamente pelo site; a encomenda é enviada para confirmação pelo WhatsApp.
