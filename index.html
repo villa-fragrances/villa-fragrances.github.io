@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="pt">
 <head>
-  <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="assets/icone-512.png">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171714">
   <meta name="description" content="Villa Fragrances — perfumes e cuidados corporais. Encomende online em Massinga e arredores.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icone-512.png">
   <title>Villa Fragrances | Loja online</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,6 +56,9 @@
     .cart-line img{width:64px;height:64px;object-fit:cover}.cart-line strong{font-size:13px}.cart-line small{display:block;color:var(--muted);margin-top:5px}
     .qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qty button{width:25px;height:25px;border:1px solid var(--line);background:#fff}
     .remove{border:0;background:none;color:#9b4d40;font-size:11px;padding:4px 0}
+    .frag{width:100%;margin-top:6px;padding:8px;border:1px solid #d9d5cc;border-radius:2px;font-size:13px}
+    .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}.filters button,.filters a{border:1px solid var(--ink);background:#fff;color:var(--ink);padding:10px 16px;border-radius:20px;font-size:13px;text-decoration:none}
+    #bar{display:none;position:fixed;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;z-index:10;background:#198754;color:#fff;border:0;border-radius:8px;padding:15px;font-weight:700}footer{padding-bottom:100px!important}
     .total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:18px 0}
     .checkout{border-top:1px solid var(--line);padding-top:15px}.checkout label{display:block;font-size:12px;font-weight:600;margin:12px 0 5px}
     .checkout input,.checkout select,.checkout textarea{width:100%;border:1px solid #d9d5cc;padding:11px;border-radius:2px;background:#fff}
@@ -84,7 +87,7 @@
       <div class="hero-inner">
         <div>
           <div class="eyebrow">A sua essência. A sua identidade.</div>
-          <h1>Elegância em cada detalhe.</h1>
+          <h1>O seu cheiro, a sua marca.</h1>
           <p>Descubra fragrâncias e cuidados corporais para acompanhar os seus melhores momentos. Encomende online e pague somente depois de receber a sua fragrância.</p>
           <a class="goldbtn" href="#produtos">Explorar produtos</a>
         </div>
@@ -93,7 +96,8 @@
     </section>
 
     <section class="section" id="produtos">
-      <div class="section-head"><div class="eyebrow">A coleção Villa</div><h2>Os nossos produtos</h2><p class="sub">Fotografias originais dos produtos Villa Fragrances.</p></div>
+      <div class="section-head"><div class="eyebrow">A coleção Villa</div><h2>O que procura hoje?</h2><p class="sub">Toque em “Adicionar” e depois em “Fazer pedido”. Nós confirmamos consigo pelo WhatsApp.</p></div>
+      <div class="filters"><button onclick="show('')">Todos</button><button onclick="show('perfume')">Perfumes</button><button onclick="show('corpo')">Corpo</button><a href="#kits">Kits</a></div>
       <div class="grid" id="productGrid"></div>
     </section>
 
@@ -101,11 +105,11 @@
       <div class="section-head"><div class="eyebrow">Combinações especiais</div><h2>Kits Villa</h2><p class="sub">Escolha o seu kit favorito. Os preços apresentados são os preços dos kits.</p></div>
       <div class="kits">
         <article class="product kit-card">
-          <img src="assets/kit-creme.jpg" alt="Kit Villa original com perfume, creme corporal e desodorizante">
+          <img loading="lazy" src="assets/kit-creme.jpg" alt="Kit Villa original com perfume, creme corporal e desodorizante">
           <div class="product-info"><h3>Kit especial Villa — Creme</h3><p>Perfume Villa + creme corporal + desodorizante.</p><div class="price">1.100,00 MT</div><button class="add" onclick="addToCart('kitcreme')">Adicionar kit ao carrinho</button></div>
         </article>
         <article class="product kit-card">
-          <img src="assets/kit-oleo.jpg" alt="Kit Villa original com perfume, óleo corporal e desodorizante">
+          <img loading="lazy" src="assets/kit-oleo.jpg" alt="Kit Villa original com perfume, óleo corporal e desodorizante">
           <div class="product-info"><h3>Kit especial Villa — Óleo</h3><p>Perfume Villa + óleo corporal + desodorizante.</p><div class="price">980,00 MT</div><button class="add" onclick="addToCart('kitoleo')">Adicionar kit ao carrinho</button></div>
         </article>
       </div>
@@ -119,6 +123,7 @@
     <p>Encomendas e atendimento pelo WhatsApp</p>
   </footer>
 
+  <button id="bar" onclick="openCart()"><span id="barText"></span> — Fazer pedido →</button>
   <div class="cart-panel" id="cartPanel" onclick="if(event.target===this)closeCart()">
     <div class="drawer">
       <div class="drawer-head"><h2>O seu carrinho</h2><button class="close" onclick="closeCart()" aria-label="Fechar">×</button></div>
@@ -128,7 +133,8 @@
         <h3 style="font-family:'Playfair Display',serif;font-weight:500">Finalizar encomenda</h3>
         <label for="customerName">Nome completo</label><input id="customerName" placeholder="O seu nome">
         <label for="customerPhone">Contacto</label><input id="customerPhone" type="tel" placeholder="Seu número de telefone">
-        <label for="customerLocation">Local de entrega</label><input id="customerLocation" placeholder="Bairro, localidade ou referência">
+        <label for="district">Distrito</label><select id="district"><option value="">Escolha o distrito</option><option>Massinga</option><option>Homoíne</option></select>
+        <label for="customerLocation">Bairro ou localidade</label><input id="customerLocation" placeholder="Ex.: nome do bairro e um ponto de referência">
         <label for="payment">Pagamento</label>
         <select id="payment"><option>Pagamento após receber a minha fragrância</option></select>
         <label for="notes">Observações (opcional)</label><textarea id="notes" placeholder="Detalhes da encomenda..."></textarea>
@@ -141,32 +147,38 @@
   <script>
     const WHATSAPP = "258855416761";
     const products = [
-      {id:"perfume",name:"Perfume Villa 60 ml",price:500,image:"assets/perfume-preto.jpg",desc:"Perfume Villa · 60 ml"},
+      {id:"perfume",name:"Perfume Masculino 60 ml",price:500,image:"assets/perfume-preto.jpg",desc:"♂ Masculino · Perfume Villa"},
+      {id:"perfumef",name:"Perfume Feminino 60 ml",price:500,image:"assets/perfume-azul.jpg",desc:"♀ Feminino · Perfume Villa"},
       {id:"oleo",name:"Óleo corporal Villa",price:300,image:"assets/oleo-corporal.jpg",desc:"Óleo corporal · 125 ml"},
       {id:"rollon",name:"Desodorizante roll-on",price:180,image:"assets/roll-on.jpg",desc:"Desodorizante Villa · 50 ml"},
       {id:"creme200",name:"Creme corporal 200 ml",price:250,image:"assets/creme-corporal.jpg",desc:"Body lotion Villa · 200 ml"},
+      {id:"creme400",name:"Creme corporal 400 ml",price:420,image:"assets/vaselina.jpg",desc:"Vaselina perfumada Villa · 400 ml"},
       {id:"kitcreme",name:"Kit especial Villa — Creme",price:1100,image:"assets/kit-creme.jpg",desc:"Perfume + creme corporal + desodorizante"},
       {id:"kitoleo",name:"Kit especial Villa — Óleo",price:980,image:"assets/kit-oleo.jpg",desc:"Perfume + óleo corporal + desodorizante"}
     ];
     let cart = {};
+    const frag = {};
+    const esc = t => t.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
     const money = n => n.toLocaleString("pt-MZ",{minimumFractionDigits:2,maximumFractionDigits:2})+" MT";
     function renderProducts(){
-      document.getElementById("productGrid").innerHTML=products.map(p=>`
-        <article class="product">
+      document.getElementById("productGrid").innerHTML=products.filter(p=>!p.id.startsWith("kit")).map(p=>`
+        <article class="product" data-c="${p.id.startsWith('perfume')?'perfume':'corpo'}">
           <img src="${p.image}" alt="${p.name}" loading="lazy">
           <div class="product-info"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${money(p.price)}</div>
           <button class="add" onclick="addToCart('${p.id}')">Adicionar ao carrinho</button></div>
         </article>`).join("");
     }
-    function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();openCart()}
+    function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart()}
     function updateCart(){
       const entries=products.filter(p=>cart[p.id]);
       const count=entries.reduce((s,p)=>s+cart[p.id],0);
       document.getElementById("cartCount").textContent=count;
+      document.getElementById("bar").style.display=count?"block":"none";
+      document.getElementById("barText").textContent=count+(count>1?" produtos":" produto")+" · "+money(entries.reduce((a,p)=>a+p.price*cart[p.id],0));
       document.getElementById("cartItems").innerHTML=entries.length?entries.map(p=>`
         <div class="cart-line"><img src="${p.image}" alt=""><div><strong>${p.name}</strong><small>${money(p.price)} cada</small>
         <div class="qty"><button onclick="changeQty('${p.id}',-1)">−</button><span>${cart[p.id]}</span><button onclick="changeQty('${p.id}',1)">+</button></div>
-        <button class="remove" onclick="removeItem('${p.id}')">Remover</button></div><strong>${money(p.price*cart[p.id])}</strong></div>`).join(""):'<div class="empty">O carrinho está vazio.<br>Escolha os seus produtos para começar.</div>';
+        <button class="remove" onclick="removeItem('${p.id}')">Remover</button><input class="frag" placeholder="Fragrância (opcional)" aria-label="Fragrância de ${p.name}" value="${esc(frag[p.id]||'')}" oninput="frag['${p.id}']=this.value"></div><strong>${money(p.price*cart[p.id])}</strong></div>`).join(""):'<div class="empty">O carrinho está vazio.<br>Escolha os seus produtos para começar.</div>';
       const total=entries.reduce((s,p)=>s+p.price*cart[p.id],0);
       document.getElementById("cartTotal").textContent=money(total);
     }
@@ -179,16 +191,18 @@
       if(!entries.length){alert("O carrinho está vazio.");return}
       const name=document.getElementById("customerName").value.trim();
       const phone=document.getElementById("customerPhone").value.trim();
+      const district=document.getElementById("district").value;
       const location=document.getElementById("customerLocation").value.trim();
-      if(!name||!phone||!location){alert("Preencha o nome, contacto e local de entrega.");return}
+      if(!name||!phone||!district||!location){alert("Falta pouco! Preencha o nome, o contacto, o distrito e o bairro.");return}
       const total=entries.reduce((s,p)=>s+p.price*cart[p.id],0);
-      let msg="Olá, Villa Fragrances! Quero fazer esta encomenda:%0A%0A";
-      msg+=entries.map(p=>`• ${p.name} x${cart[p.id]} — ${money(p.price*cart[p.id])}`).join("%0A");
-      msg+=`%0A%0A*Total: ${money(total)}*%0A*Nome:* ${encodeURIComponent(name)}%0A*Contacto:* ${encodeURIComponent(phone)}%0A*Entrega:* ${encodeURIComponent(location)}%0A*Pagamento pretendido:* ${encodeURIComponent(document.getElementById("payment").value)}`;
-      const notes=document.getElementById("notes").value.trim();if(notes)msg+=`%0A*Observações:* ${encodeURIComponent(notes)}`;
-      msg+="%0A%0A*Pagamento: somente depois de receber a fragrância.*%0A*Local de entrega: Massinga & Homoíne.*%0A%0APor favor, confirme a disponibilidade e os detalhes da entrega.";
-      window.open("https://wa.me/"+WHATSAPP+"?text="+msg,"_blank");
+      let msg="Olá, Villa Fragrances! Quero fazer esta encomenda:\n\n";
+      msg+=entries.map(p=>{const f=(frag[p.id]||"").trim();return `• ${p.name} x${cart[p.id]} — ${money(p.price*cart[p.id])}`+(f?`\n   Fragrância: ${f}`:"")}).join("\n");
+      msg+=`\n\n*Total: ${money(total)}*\n*Nome:* ${name}\n*Contacto:* ${phone}\n*Distrito:* ${district}\n*Bairro/localidade:* ${location}\n*Pagamento:* ${document.getElementById("payment").value}`;
+      const notes=document.getElementById("notes").value.trim();if(notes)msg+=`\n*Observações:* ${notes}`;
+      msg+="\n\nPor favor, confirme a disponibilidade e os detalhes da entrega.";
+      window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
     }
+    function show(c){document.querySelectorAll("#productGrid .product").forEach(e=>e.style.display=!c||e.dataset.c===c?"":"none")}
     renderProducts();updateCart();
   </script>
 </body>
