@@ -59,6 +59,7 @@
     .frag{width:100%;margin-top:6px;padding:8px;border:1px solid #d9d5cc;border-radius:2px;font-size:13px}
     .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}.filters button,.filters a{border:1px solid var(--ink);background:#fff;color:var(--ink);padding:10px 16px;border-radius:20px;font-size:13px;text-decoration:none}
     #bar{display:none;position:fixed;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;z-index:10;background:#198754;color:#fff;border:0;border-radius:8px;padding:15px;font-weight:700}footer{padding-bottom:100px!important}
+    .flab{display:block;margin:8px 0;font-size:13px;font-weight:700}.frag{border:2px solid #b78d38!important;background:#fff8e8;color:#222}.promo{background:#c0392b;color:#fff;font-size:11px;padding:3px 7px;border-radius:4px}.price s{opacity:.55;font-size:.8em}
     .total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:18px 0}
     .checkout{border-top:1px solid var(--line);padding-top:15px}.checkout label{display:block;font-size:12px;font-weight:600;margin:12px 0 5px}
     .checkout input,.checkout select,.checkout textarea{width:100%;border:1px solid #d9d5cc;padding:11px;border-radius:2px;background:#fff}
@@ -147,8 +148,8 @@
   <script>
     const WHATSAPP = "258855416761";
     const products = [
-      {id:"perfume",name:"Perfume Masculino 60 ml",price:500,image:"assets/perfume-preto.jpg",desc:"♂ Masculino · Perfume Villa"},
-      {id:"perfumef",name:"Perfume Feminino 60 ml",price:500,image:"assets/perfume-azul.jpg",desc:"♀ Feminino · Perfume Villa"},
+      {id:"perfume",name:"Perfume Masculino 60 ml",price:450,old:500,image:"assets/perfume-preto.jpg",desc:"♂ Masculino · Perfume Villa"},
+      {id:"perfumef",name:"Perfume Feminino 60 ml",price:450,old:500,image:"assets/perfume-azul.jpg",desc:"♀ Feminino · Perfume Villa"},
       {id:"oleo",name:"Óleo corporal Villa",price:300,image:"assets/oleo-corporal.jpg",desc:"Óleo corporal · 125 ml"},
       {id:"rollon",name:"Desodorizante roll-on",price:180,image:"assets/roll-on.jpg",desc:"Desodorizante Villa · 50 ml"},
       {id:"creme200",name:"Creme corporal 200 ml",price:250,image:"assets/creme-corporal.jpg",desc:"Body lotion Villa · 200 ml"},
@@ -164,7 +165,8 @@
       document.getElementById("productGrid").innerHTML=products.filter(p=>!p.id.startsWith("kit")).map(p=>`
         <article class="product" data-c="${p.id.startsWith('perfume')?'perfume':'corpo'}">
           <img src="${p.image}" alt="${p.name}" loading="lazy">
-          <div class="product-info"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${money(p.price)}</div>
+          <div class="product-info"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${p.old?`<span class="promo">PROMOÇÃO</span> <s>${money(p.old)}</s> `:""}${money(p.price)}</div>
+          <label class="flab">Escolha a sua fragrância <small>(opcional)</small><input class="frag" id="f-${p.id}" placeholder="Escreva aqui a fragrância" value="${esc(frag[p.id]||'')}" oninput="frag['${p.id}']=this.value" onchange="updateCart()"></label>
           <button class="add" onclick="addToCart('${p.id}')">Adicionar ao carrinho</button></div>
         </article>`).join("");
     }
@@ -178,7 +180,7 @@
       document.getElementById("cartItems").innerHTML=entries.length?entries.map(p=>`
         <div class="cart-line"><img src="${p.image}" alt=""><div><strong>${p.name}</strong><small>${money(p.price)} cada</small>
         <div class="qty"><button onclick="changeQty('${p.id}',-1)">−</button><span>${cart[p.id]}</span><button onclick="changeQty('${p.id}',1)">+</button></div>
-        <button class="remove" onclick="removeItem('${p.id}')">Remover</button><input class="frag" placeholder="Fragrância (opcional)" aria-label="Fragrância de ${p.name}" value="${esc(frag[p.id]||'')}" oninput="frag['${p.id}']=this.value"></div><strong>${money(p.price*cart[p.id])}</strong></div>`).join(""):'<div class="empty">O carrinho está vazio.<br>Escolha os seus produtos para começar.</div>';
+        <button class="remove" onclick="removeItem('${p.id}')">Remover</button><input class="frag" placeholder="Fragrância (opcional)" aria-label="Fragrância de ${p.name}" value="${esc(frag[p.id]||'')}" oninput="frag['${p.id}']=this.value;const c=document.getElementById('f-${p.id}');if(c)c.value=this.value"></div><strong>${money(p.price*cart[p.id])}</strong></div>`).join(""):'<div class="empty">O carrinho está vazio.<br>Escolha os seus produtos para começar.</div>';
       const total=entries.reduce((s,p)=>s+p.price*cart[p.id],0);
       document.getElementById("cartTotal").textContent=money(total);
     }
